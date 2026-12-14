@@ -1,0 +1,104 @@
+{
+  "mode": "full",
+  "sources_selected": 274,
+  "sources_processed_or_resumed": 274,
+  "datasets_processed": 250,
+  "platforms_processed": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "TELEGRAM",
+    "TIKTOK",
+    "TWITTER",
+    "YOUTUBE"
+  ],
+  "rows_processed_physical": 64656100,
+  "transformation_metrics": {
+    "rows_total": 2324313539,
+    "source_non_null": 1350818585,
+    "transform_attempted": 1350735513,
+    "transform_success": 1350720048,
+    "transform_failed": 15465,
+    "transform_skipped": 83072,
+    "target_non_null": 1350720048,
+    "produced_values": 1354326915,
+    "source_non_null_rate": 58.1169,
+    "success_rate": 99.9989,
+    "target_non_null_rate": 58.1126
+  },
+  "failure_groups": 35,
+  "failure_events": 16214,
+  "platform_metrics": {
+    "FACEBOOK": {
+      "rows_total_transformation_context": 321937405,
+      "source_non_null": 300237575,
+      "transform_attempted": 300237575,
+      "transform_success": 300222459,
+      "transform_failed": 15116,
+      "transform_skipped": 0,
+      "success_rate": 99.995,
+      "target_non_null": 300222459,
+      "produced_values": 300251470
+    },
+    "INSTAGRAM": {
+      "rows_total_transformation_context": 60475567,
+      "source_non_null": 55115692,
+      "transform_attempted": 55072527,
+      "transform_success": 55072523,
+      "transform_failed": 4,
+      "transform_skipped": 43165,
+      "success_rate": 100.0,
+      "target_non_null": 55072523,
+      "produced_values": 57203529
+    },
+    "TELEGRAM": {
+      "rows_total_transformation_context": 77631646,
+      "source_non_null": 37235622,
+      "transform_attempted": 37235622,
+      "transform_success": 37235622,
+      "transform_failed": 0,
+      "transform_skipped": 0,
+      "success_rate": 100.0,
+      "target_non_null": 37235622,
+      "produced_values": 37235622
+    },
+    "TIKTOK": {
+      "rows_total_transformation_context": 1902636,
+      "source_non_null": 1779028,
+      "transform_attempted": 1742854,
+      "transform_success": 1742854,
+      "transform_failed": 0,
+      "transform_skipped": 36174,
+      "success_rate": 100.0,
+      "target_non_null": 1742854,
+      "produced_values": 2195071
+    },
+    "TWITTER": {
+      "rows_total_transformation_context": 1862063417,
+      "source_non_null": 956156921,
+      "transform_attempted": 956153188,
+      "transform_success": 956152843,
+      "transform_failed": 345,
+      "transform_skipped": 3733,
+      "success_rate": 100.0,
+      "target_non_null": 956152843,
+      "produced_values": 957147476
+    },
+    "YOUTUBE": {
+      "rows_total_transformation_context": 302868,
+      "source_non_null": 293747,
+      "transform_attempted": 293747,
+      "transform_success": 293747,
+      "transform_failed": 0,
+      "transform_skipped": 0,
+      "success_rate": 100.0,
+      "target_non_null": 293747,
+      "produced_values": 293747
+    }
+  },
+  "metric_semantics": {
+    "success_rate": "transform_success / transform_attempted",
+    "null_source_policy": "valores nulos/vazios não são tentativas nem falhas de transformação",
+    "conditional_false_policy": "constant_if_true falso é transform_skipped, não falha",
+    "structural_vs_empirical": "este relatório mede valores reais; não substitui a cobertura estrutural"
+  }
+}

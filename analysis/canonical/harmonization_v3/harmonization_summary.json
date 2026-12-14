@@ -1,0 +1,31 @@
+{
+  "version": "1.1.0",
+  "sources_processed": 274,
+  "sources_missing": [],
+  "overrides_effective": 28,
+  "mapping_sha256": "183e3f0e1179bb477bc880d47e6023f8d7b55dbbf2c6b48e90ec05f84a57c8b5",
+  "rules_sha256": "8a71eaf78229696ac5a8e3aff9d8e3499be2642369951e3d16261f866e0b4624",
+  "totals": {
+    "total_read": 64656100,
+    "importable": 64078195,
+    "author_materialized": 59154721,
+    "container_materialized": 4942478,
+    "group_materialized": 4942478,
+    "content_external_id_present": 64000826,
+    "records_with_media": 8107702,
+    "media_items": 8855562,
+    "quarantined": 577905
+  },
+  "importable_percent": 99.106186,
+  "quarantine_reasons": {
+    "missing_published_at": 349,
+    "invalid_required_value": 1,
+    "missing_origin": 577572
+  },
+  "quarantine_reason_combinations": {
+    "invalid_required_value|missing_published_at": 1,
+    "missing_origin|missing_published_at": 16,
+    "missing_origin": 577556,
+    "missing_published_at": 332
+  }
+}

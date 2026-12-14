@@ -1,0 +1,34 @@
+{
+  "replacements": {
+    "INSTAGRAM/source_233.csv": "INSTAGRAM/curated/source_233.csv",
+    "TWITTER/source_135.csv": "TWITTER/curated/source_135.csv",
+    "TWITTER/source_090.csv": "TWITTER/curated/source_090.csv"
+  },
+  "repeated_header_cleanup": {
+    "TWITTER/source_062.csv": "TWITTER/curated/source_062.csv",
+    "TWITTER/source_243.csv": "TWITTER/curated/source_243.csv",
+    "TWITTER/source_130.csv": "TWITTER/curated/source_130.csv",
+    "TWITTER/source_016.csv": "TWITTER/curated/source_016.csv",
+    "TWITTER/source_186.csv": "TWITTER/curated/source_186.csv",
+    "TWITTER/source_221.csv": "TWITTER/curated/source_221.csv",
+    "TWITTER/source_041.csv": "TWITTER/curated/source_041.csv",
+    "TWITTER/source_143.csv": "TWITTER/curated/source_143.csv",
+    "TWITTER/source_097.csv": "TWITTER/curated/source_097.csv",
+    "TWITTER/source_104.csv": "TWITTER/curated/source_104.csv",
+    "TWITTER/source_055.csv": "TWITTER/curated/source_055.csv",
+    "TWITTER/source_138.csv": "TWITTER/curated/source_138.csv",
+    "TWITTER/source_095.csv": "TWITTER/curated/source_095.csv",
+    "TWITTER/source_080.csv": "TWITTER/curated/source_080.csv",
+    "TWITTER/source_112.csv": "TWITTER/curated/source_112.csv",
+    "TWITTER/source_126.csv": "TWITTER/curated/source_126.csv",
+    "TWITTER/source_118.csv": "TWITTER/curated/source_118.csv",
+    "TWITTER/source_147.csv": "TWITTER/curated/source_147.csv",
+    "TWITTER/source_053.csv": "TWITTER/curated/source_053.csv",
+    "TWITTER/source_109.csv": "TWITTER/curated/source_109.csv",
+    "TWITTER/source_206.csv": "TWITTER/curated/source_206.csv",
+    "TWITTER/source_022.csv": "TWITTER/curated/source_022.csv",
+    "TWITTER/source_098.csv": "TWITTER/curated/source_098.csv",
+    "TWITTER/source_155.csv": "TWITTER/curated/source_155.csv",
+    "TWITTER/source_225.csv": "TWITTER/curated/source_225.csv"
+  }
+}

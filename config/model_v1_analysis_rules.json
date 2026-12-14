@@ -1,0 +1,2087 @@
+{
+  "constraints": [
+    {
+      "any_of": [
+        "Author.external_id",
+        "Author.username"
+      ],
+      "id": "author_identity",
+      "scope": "optional",
+      "when": {
+        "entity_present": "Author"
+      }
+    },
+    {
+      "all_of": [
+        "Content.platform"
+      ],
+      "id": "content_platform",
+      "scope": "core"
+    },
+    {
+      "all_of": [
+        "Content.type"
+      ],
+      "id": "content_type",
+      "scope": "core"
+    },
+    {
+      "any_of": [
+        "Content.author_id",
+        "Content.container_id"
+      ],
+      "id": "content_origin",
+      "scope": "core"
+    },
+    {
+      "all_of": [
+        "Relation.relation_type"
+      ],
+      "any_of": [
+        "Relation.target_content_id",
+        "Relation.target_external_id",
+        "Relation.target_url"
+      ],
+      "id": "comment_relation",
+      "scope": "core",
+      "when": {
+        "content_kind_any": [
+          "comment"
+        ]
+      }
+    },
+    {
+      "all_of": [
+        "Author.platform"
+      ],
+      "id": "author_platform",
+      "scope": "optional",
+      "when": {
+        "entity_present": "Author"
+      }
+    },
+    {
+      "all_of": [
+        "Container.internal_id",
+        "Container.platform",
+        "Container.type"
+      ],
+      "any_of": [
+        "Container.external_id",
+        "Container.name"
+      ],
+      "id": "container_required_fields",
+      "scope": "core",
+      "when": {
+        "entity_present": "Container"
+      }
+    },
+    {
+      "all_of": [
+        "Relation.internal_id",
+        "Relation.source_content_id",
+        "Relation.relation_type"
+      ],
+      "id": "relation_required_fields",
+      "scope": "optional",
+      "when": {
+        "entity_present": "Relation"
+      }
+    }
+  ],
+  "derived_fields": [
+    {
+      "field": "Author.internal_id",
+      "when_any": [
+        "Author.external_id",
+        "Author.username"
+      ]
+    },
+    {
+      "field": "Author.platform",
+      "when_any": [
+        "Author.external_id",
+        "Author.username"
+      ]
+    },
+    {
+      "field": "Content.author_id",
+      "when_any": [
+        "Author.external_id",
+        "Author.username"
+      ]
+    },
+    {
+      "exclude": [
+        "Hashtag.internal_id"
+      ],
+      "field": "Hashtag.internal_id",
+      "when_entity_has_any": "Hashtag"
+    },
+    {
+      "field": "ContentHashtag.content_id",
+      "when_any": [
+        "Hashtag.value"
+      ]
+    },
+    {
+      "field": "ContentHashtag.hashtag_id",
+      "when_any": [
+        "Hashtag.value"
+      ]
+    },
+    {
+      "exclude": [
+        "Container.internal_id"
+      ],
+      "field": "Container.internal_id",
+      "when_entity_has_any": "Container"
+    },
+    {
+      "field": "Content.container_id",
+      "when_any": [
+        "Container.external_id",
+        "Container.name"
+      ]
+    },
+    {
+      "exclude": [
+        "Engagement.content_id"
+      ],
+      "field": "Engagement.content_id",
+      "when_entity_has_any": "Engagement"
+    },
+    {
+      "exclude": [
+        "Media.internal_id",
+        "Media.content_id"
+      ],
+      "field": "Media.content_id",
+      "when_entity_has_any": "Media"
+    },
+    {
+      "exclude": [
+        "Relation.internal_id",
+        "Relation.source_content_id",
+        "Relation.target_content_id"
+      ],
+      "field": "Relation.source_content_id",
+      "when_entity_has_any": "Relation"
+    },
+    {
+      "exclude": [
+        "Media.internal_id",
+        "Media.content_id"
+      ],
+      "field": "Media.internal_id",
+      "when_entity_has_any": "Media"
+    },
+    {
+      "exclude": [
+        "Relation.internal_id",
+        "Relation.source_content_id",
+        "Relation.target_content_id"
+      ],
+      "field": "Relation.internal_id",
+      "when_entity_has_any": "Relation"
+    }
+  ],
+  "metadata_mappings": [
+    {
+      "id": "schema_platform",
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "platform",
+          "transformation": "copy_schema_platform"
+        }
+      ],
+      "semantic_concept": "platform",
+      "source_field": "__platform__"
+    },
+    {
+      "id": "schema_content_kind",
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "type",
+          "transformation": "map_content_kind_to_POST_or_COMMENT"
+        }
+      ],
+      "semantic_concept": "content.type",
+      "source_field": "__content_kind__"
+    }
+  ],
+  "rules": [
+    {
+      "id": "video_duration_proves_video_type",
+      "priority": 250,
+      "match": {
+        "schema_id": ["schema_7bfe2f1d1fc9", "schema_50ce0716d700", "schema_1fa0a7f4fa9f", "schema_a6c77d767fe3", "schema_7ae844c1d966", "schema_657eeb387571"],
+        "source_field": ["video_length", "video_duration"],
+        "semantic_concept": "media.duration_seconds"
+      },
+      "outputs": [
+        {"entity": "Media", "field": "duration", "transformation": "parse_duration_seconds"},
+        {"entity": "Media", "field": "type", "decision": "derived", "transformation": "constant:VIDEO"}
+      ]
+    },
+    {
+      "id": "discard_facebook_aggregate_views",
+      "priority": 250,
+      "match": {"platform": "FACEBOOK", "source_field": ["total_views", "total_views_for_all_crossposts"]},
+      "decision": "discarded"
+    },
+    {
+      "id": "discard_instagram_video_plays",
+      "priority": 250,
+      "match": {"platform": "INSTAGRAM", "source_field": "video_play_count"},
+      "decision": "discarded"
+    },
+    {
+      "id": "discard_tiktok_transcribed_audio_as_content_text",
+      "priority": 250,
+      "match": {"platform": "TIKTOK", "source_field": "voice_to_text"},
+      "decision": "discarded"
+    },
+    {
+      "id": "discard_instagram_structural_post_content",
+      "priority": 250,
+      "match": {
+        "schema_id": ["schema_4e5e9c9ff4d1", "schema_7c07e44918bb"],
+        "platform": "INSTAGRAM", "source_field": "post_content"
+      },
+      "decision": "discarded"
+    },
+    {
+      "id": "discard_youtube_aggregated_text",
+      "priority": 250,
+      "match": {
+        "schema_id": ["schema_2aa052c7c347", "schema_a4fb17107ac8", "schema_db782ec89c7c"],
+        "platform": "YOUTUBE", "source_field": "text"
+      },
+      "decision": "discarded"
+    },
+    {
+      "id": "instagram_post_shortcode",
+      "priority": 250,
+      "match": {
+        "schema_id": ["schema_2f1e07d02308", "schema_4e5e9c9ff4d1", "schema_7c07e44918bb", "schema_f3b9392b8d98", "schema_f5ecf5c2d852"],
+        "platform": "INSTAGRAM", "source_field": "shortcode"
+      },
+      "outputs": [
+        {"entity": "Content", "field": "external_id", "transformation": "instagram_shortcode_or_skip"}
+      ]
+    },
+    {
+      "id": "instagram_post_permalink",
+      "priority": 250,
+      "match": {
+        "schema_id": ["schema_2f1e07d02308", "schema_4e5e9c9ff4d1", "schema_7c07e44918bb", "schema_f3b9392b8d98", "schema_f5ecf5c2d852"],
+        "platform": "INSTAGRAM", "source_field": ["url", "sourcelink"],
+        "semantic_concept": "content.url"
+      },
+      "outputs": [
+        {"entity": "Content", "field": "url", "transformation": "instagram_content_permalink_or_skip"},
+        {"entity": "Content", "field": "external_id", "decision": "derived", "transformation": "instagram_shortcode_from_permalink_or_skip"}
+      ]
+    },
+    {
+      "id": "instagram_discard_other_post_identifiers",
+      "priority": 250,
+      "match": {
+        "schema_id": ["schema_2f1e07d02308", "schema_4e5e9c9ff4d1", "schema_7c07e44918bb", "schema_f3b9392b8d98", "schema_f5ecf5c2d852"],
+        "platform": "INSTAGRAM", "source_field": ["pk", "post_id", "id", "content_id", "commentid"]
+      },
+      "decision": "discarded"
+    },
+    {
+      "id": "facebook_mixed_origin_name",
+      "priority": 250,
+      "match": {"schema_id": "schema_657eeb387571", "platform": "FACEBOOK", "source_field": "page_name"},
+      "outputs": [
+        {"entity": "Author", "field": "display_name", "transformation": "if_facebook_page:normalize_text"},
+        {"entity": "Container", "field": "name", "decision": "derived", "transformation": "if_facebook_group:normalize_text"},
+        {"entity": "Container", "field": "type", "decision": "derived", "transformation": "if_facebook_group:constant:GROUP"},
+        {"entity": "Container", "field": "platform", "decision": "derived", "transformation": "if_facebook_group:copy_source_platform"}
+      ]
+    },
+    {
+      "id": "facebook_mixed_page_username",
+      "priority": 250,
+      "match": {"schema_id": "schema_657eeb387571", "platform": "FACEBOOK", "source_field": "user_name"},
+      "outputs": [
+        {"entity": "Author", "field": "username", "transformation": "if_facebook_page:normalize_username"}
+      ]
+    },
+    {
+      "id": "facebook_page_or_group_post_permalink",
+      "priority": 250,
+      "match": {
+        "schema_id": ["schema_7bfe2f1d1fc9", "schema_a6c77d767fe3", "schema_657eeb387571"],
+        "platform": "FACEBOOK", "source_field": "url", "semantic_concept": "content.url"
+      },
+      "outputs": [
+        {"entity": "Content", "field": "url", "transformation": "normalize_url"},
+        {"entity": "Content", "field": "external_id", "decision": "derived", "transformation": "facebook_post_id_from_permalink_or_skip"}
+      ]
+    },
+    {
+      "id": "facebook_direct_post_url_or_skip",
+      "priority": 250,
+      "match": {
+        "schema_id": ["schema_7e1c6bacee32", "schema_ea3cff92232d"],
+        "platform": "FACEBOOK", "source_field": "post_url"
+      },
+      "outputs": [
+        {"entity": "Content", "field": "url", "transformation": "normalize_url"},
+        {"entity": "Content", "field": "external_id", "decision": "derived", "transformation": "facebook_direct_post_id_or_skip"}
+      ]
+    },
+    {
+      "id": "facebook_posturl_only_when_post",
+      "priority": 250,
+      "match": {"schema_id": "schema_8c56106189d6", "platform": "FACEBOOK", "source_field": "posturl"},
+      "outputs": [
+        {"entity": "Content", "field": "url", "transformation": "facebook_post_url_or_skip"}
+      ]
+    },
+    {
+      "id": "facebook_mixed_origin_id",
+      "priority": 250,
+      "match": {"schema_id": "schema_657eeb387571", "platform": "FACEBOOK", "source_field": "facebook_id"},
+      "outputs": [
+        {"entity": "Author", "field": "external_id", "transformation": "if_facebook_page:preserve_identifier_as_string"},
+        {"entity": "Container", "field": "external_id", "decision": "derived", "transformation": "if_facebook_group:preserve_identifier_as_string"},
+        {"entity": "Container", "field": "type", "decision": "derived", "transformation": "if_facebook_group:constant:GROUP"},
+        {"entity": "Container", "field": "platform", "decision": "derived", "transformation": "if_facebook_group:copy_source_platform"}
+      ]
+    },
+    {
+      "id": "instagram_ig_merged_content_url",
+      "priority": 100,
+      "match": {
+        "schema_id": "schema_f5ecf5c2d852",
+        "platform": "INSTAGRAM",
+        "source_field": "url",
+        "semantic_concept": "content.url"
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "url",
+          "decision": "derived",
+          "transformation": "instagram_content_permalink_or_skip"
+        },
+        {
+          "entity": "Content",
+          "field": "external_id",
+          "decision": "derived",
+          "transformation": "instagram_shortcode_from_permalink_or_skip"
+        }
+      ]
+    },
+    {
+      "id": "instagram_exportcomments_comment_permalink",
+      "match": {
+        "platform": "INSTAGRAM",
+        "schema_id": "schema_f39fa9bbc0a8",
+        "semantic_concept": "comment.url",
+        "source_field": "view_source"
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "counts_for_coverage": true,
+          "decision": "derived",
+          "entity": "Content",
+          "field": "external_id",
+          "transformation": "regex_extract:/c/(\\d+)"
+        },
+        {
+          "counts_for_coverage": true,
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_external_id",
+          "transformation": "regex_extract:instagram\\.com/(?:p|reel|tv)/([^/]+)/c/"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:COMMENT_ON"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_platform",
+          "transformation": "constant:INSTAGRAM"
+        }
+      ],
+      "priority": 160
+    },
+    {
+      "id": "instagram_comment_url_permalink_generic",
+      "match": {
+        "platform": "INSTAGRAM",
+        "source_field": "comment_url"
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "decision": "derived",
+          "entity": "Content",
+          "field": "external_id",
+          "transformation": "regex_extract:/c/(\\d+)"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_external_id",
+          "transformation": "regex_extract:instagram\\.com/(?:p|reel|tv)/([^/]+)/c/"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:COMMENT_ON"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_platform",
+          "transformation": "constant:INSTAGRAM"
+        }
+      ],
+      "priority": 160
+    },
+    {
+      "id": "facebook_indigenas_comment_parent",
+      "match": {
+        "platform": "FACEBOOK",
+        "schema_id": "schema_2b555e7b6c82",
+        "source_field": "url"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_url",
+          "transformation": "normalize_url"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:COMMENT_ON"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_platform",
+          "transformation": "constant:FACEBOOK"
+        }
+      ],
+      "priority": 150
+    },
+    {
+      "id": "instagram_comment_parent_id",
+      "match": {
+        "platform": "INSTAGRAM",
+        "schema_id": "schema_2412867f9d82",
+        "source_field": "post_id"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:COMMENT_ON"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_platform",
+          "transformation": "constant:INSTAGRAM"
+        }
+      ],
+      "priority": 150
+    },
+    {
+      "id": "instagram_comment_parent_url",
+      "match": {
+        "platform": "INSTAGRAM",
+        "schema_id": "schema_2412867f9d82",
+        "source_field": "post_url"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_url",
+          "transformation": "normalize_url"
+        }
+      ],
+      "priority": 150
+    },
+    {
+      "id": "facebook_netvizz_post_and_author_id",
+      "match": {
+        "platform": "FACEBOOK",
+        "schema_id": "schema_1bff64c13584",
+        "source_field": "post_id"
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "decision": "derived",
+          "entity": "Author",
+          "field": "external_id",
+          "transformation": "regex_extract:^(\\d+)_"
+        }
+      ],
+      "priority": 150
+    },
+    {
+      "id": "facebook_facedata_post_and_author_id",
+      "match": {
+        "platform": "FACEBOOK",
+        "schema_id": "schema_5aa3395301d2",
+        "source_field": "idpost"
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "decision": "derived",
+          "entity": "Author",
+          "field": "external_id",
+          "transformation": "regex_extract:^(\\d+)_"
+        }
+      ],
+      "priority": 150
+    },
+    {
+      "id": "facebook_direct_numeric_post_url",
+      "match": {
+        "platform": "FACEBOOK",
+        "schema_id": "schema_7e1c6bacee32",
+        "source_field": "post_url"
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "counts_for_coverage": true,
+          "decision": "derived",
+          "entity": "Content",
+          "field": "external_id",
+          "transformation": "regex_extract:facebook\\.com/(\\d+)(?:[/?#]|$)"
+        }
+      ],
+      "priority": 120
+    },
+    {
+      "id": "facebook_mensagens_criticas_numeric_post_url",
+      "match": {
+        "platform": "FACEBOOK",
+        "schema_id": "schema_ea3cff92232d",
+        "source_field": "post_url"
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "counts_for_coverage": false,
+          "decision": "derived",
+          "entity": "Content",
+          "field": "external_id",
+          "transformation": "regex_extract:facebook\\.com/(\\d+)(?:[/?#]|$)"
+        }
+      ],
+      "priority": 120
+    },
+    {
+      "id": "facebook_group_id",
+      "match": {
+        "platform": "FACEBOOK",
+        "semantic_concept": "container.id"
+      },
+      "outputs": [
+        {
+          "entity": "Container",
+          "field": "external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "decision": "derived",
+          "entity": "Container",
+          "field": "type",
+          "transformation": "constant:GROUP"
+        },
+        {
+          "decision": "derived",
+          "entity": "Container",
+          "field": "platform",
+          "transformation": "copy_source_platform"
+        }
+      ],
+      "priority": 100
+    },
+    {
+      "id": "facebook_group_name",
+      "match": {
+        "platform": "FACEBOOK",
+        "semantic_concept": "container.name"
+      },
+      "outputs": [
+        {
+          "entity": "Container",
+          "field": "name",
+          "transformation": "normalize_text"
+        },
+        {
+          "decision": "derived",
+          "entity": "Container",
+          "field": "type",
+          "transformation": "constant:GROUP"
+        },
+        {
+          "decision": "derived",
+          "entity": "Container",
+          "field": "platform",
+          "transformation": "copy_source_platform"
+        }
+      ],
+      "priority": 100
+    },
+    {
+      "id": "author_profile_bio",
+      "match": {
+        "semantic_concept": "author.description"
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "profile_bio",
+          "transformation": "normalize_text"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "author_display_name",
+      "match": {
+        "semantic_concept": [
+          "author.display_name",
+          "comment.author.display_name"
+        ]
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "display_name",
+          "transformation": "normalize_text"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "author_external_id",
+      "match": {
+        "semantic_concept": "author.external_id"
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "external_id",
+          "transformation": "preserve_identifier_as_string"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "author_followers",
+      "match": {
+        "semantic_concept": [
+          "author.followers_count",
+          "author.followers_count_at_posting"
+        ]
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "followers_count",
+          "transformation": "parse_non_negative_integer"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "youtube_container_audience_as_author_followers",
+      "match": {
+        "platform": "YOUTUBE",
+        "semantic_concept": "container.audience_count"
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "followers_count",
+          "transformation": "parse_non_negative_integer"
+        }
+      ],
+      "priority": 80
+    },
+    {
+      "id": "youtube_video_duration",
+      "match": {
+        "platform": "YOUTUBE",
+        "semantic_concept": "media.duration_seconds"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "duration",
+          "transformation": "parse_duration_seconds"
+        },
+        {
+          "decision": "derived",
+          "entity": "Media",
+          "field": "type",
+          "transformation": "constant:VIDEO"
+        }
+      ],
+      "priority": 90
+    },
+    {
+      "id": "author_following",
+      "match": {
+        "semantic_concept": "author.following_count"
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "following_count",
+          "transformation": "parse_non_negative_integer"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "author_profile_image",
+      "match": {
+        "semantic_concept": "author.profile_image_url"
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "profile_image_url",
+          "transformation": "normalize_url"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "author_username",
+      "match": {
+        "semantic_concept": [
+          "author.username",
+          "comment.author.username",
+          "content.author.username"
+        ]
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "username",
+          "transformation": "normalize_username"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "author_verified",
+      "match": {
+        "semantic_concept": "author.verified"
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "is_verified",
+          "transformation": "normalize_boolean"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "youtube_channel_id_as_author",
+      "match": {
+        "platform": "YOUTUBE",
+        "semantic_concept": "container.id"
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "external_id",
+          "transformation": "preserve_identifier_as_string"
+        }
+      ],
+      "priority": 80
+    },
+    {
+      "id": "youtube_channel_name_as_author",
+      "match": {
+        "platform": "YOUTUBE",
+        "semantic_concept": "container.name"
+      },
+      "outputs": [
+        {
+          "entity": "Author",
+          "field": "display_name",
+          "transformation": "normalize_text"
+        }
+      ],
+      "priority": 80
+    },
+    {
+      "id": "facebook_group_permalink",
+      "match": {
+        "platform": "FACEBOOK",
+        "schema_id": [
+          "schema_50ce0716d700",
+          "schema_7ae844c1d966"
+        ],
+        "source_field": "url"
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "counts_for_coverage": true,
+          "decision": "derived",
+          "entity": "Content",
+          "field": "external_id",
+          "transformation": "regex_extract:/permalink/(\\d+)"
+        }
+      ],
+      "priority": 110
+    },
+    {
+      "id": "content_external_id",
+      "match": {
+        "semantic_concept": [
+          "content.external_id",
+          "comment.external_id"
+        ]
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "external_id",
+          "transformation": "preserve_identifier_as_string"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "instagram_permalink",
+      "match": {
+        "platform": "INSTAGRAM",
+        "semantic_concept": [
+          "content.url",
+          "content.platform_url"
+        ]
+      },
+      "outputs": [
+        {
+          "decision": "mapped",
+          "entity": "Content",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "counts_for_coverage": true,
+          "decision": "derived",
+          "entity": "Content",
+          "field": "external_id",
+          "transformation": "regex_extract:(?:/p/|/reel/|/tv/)([^/?#]+)"
+        }
+      ],
+      "priority": 90
+    },
+    {
+      "id": "content_datetime",
+      "match": {
+        "semantic_concept": [
+          "content.published_at",
+          "comment.published_at"
+        ]
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "published_at",
+          "transformation": "parse_published_datetime_utc_convention"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "content_text",
+      "match": {
+        "semantic_concept": [
+          "content.text",
+          "content.description",
+          "comment.text"
+        ]
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "text",
+          "transformation": "normalize_text"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "content_title",
+      "match": {
+        "semantic_concept": "content.title"
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "title",
+          "transformation": "normalize_text"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "content_url",
+      "match": {
+        "semantic_concept": [
+          "content.url",
+          "content.platform_url",
+          "comment.url"
+        ]
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "url",
+          "transformation": "normalize_url"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "content_language",
+      "match": {
+        "semantic_concept": "content.language"
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "language",
+          "transformation": "normalize_language"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "content_hashtags",
+      "match": {
+        "semantic_concept": "content.hashtags"
+      },
+      "outputs": [
+        {
+          "decision": "derived",
+          "entity": "Hashtag",
+          "field": "value",
+          "transformation": "parse_normalize_and_explode_hashtags"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "engagement_likes",
+      "match": {
+        "semantic_concept": "engagement.like_count"
+      },
+      "outputs": [
+        {
+          "entity": "Engagement",
+          "field": "likes_count",
+          "transformation": "parse_non_negative_integer"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "engagement_comments",
+      "match": {
+        "semantic_concept": "engagement.comment_count"
+      },
+      "outputs": [
+        {
+          "entity": "Engagement",
+          "field": "comments_count",
+          "transformation": "parse_non_negative_integer"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "engagement_replies",
+      "match": {
+        "semantic_concept": "engagement.reply_count"
+      },
+      "outputs": [
+        {
+          "entity": "Engagement",
+          "field": "replies_count",
+          "transformation": "parse_non_negative_integer"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "engagement_shares",
+      "match": {
+        "semantic_concept": "engagement.share_count"
+      },
+      "outputs": [
+        {
+          "entity": "Engagement",
+          "field": "shares_count",
+          "transformation": "parse_non_negative_integer"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "engagement_reposts",
+      "match": {
+        "semantic_concept": "engagement.repost_count"
+      },
+      "outputs": [
+        {
+          "entity": "Engagement",
+          "field": "reposts_count",
+          "transformation": "parse_non_negative_integer"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "engagement_views",
+      "match": {
+        "semantic_concept": "engagement.view_count"
+      },
+      "outputs": [
+        {
+          "entity": "Engagement",
+          "field": "views_count",
+          "transformation": "parse_non_negative_integer"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "media_url",
+      "match": {
+        "semantic_concept": "media.url"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "decision": "derived",
+          "entity": "Media",
+          "field": "type",
+          "transformation": "constant:OTHER"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "media_image_url",
+      "match": {
+        "semantic_concept": "media.image_url"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "decision": "derived",
+          "entity": "Media",
+          "field": "type",
+          "transformation": "constant:IMAGE"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "media_video_url",
+      "match": {
+        "semantic_concept": "media.video_url"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "decision": "derived",
+          "entity": "Media",
+          "field": "type",
+          "transformation": "constant:VIDEO"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "media_audio_url",
+      "match": {
+        "semantic_concept": "media.audio_url"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "decision": "derived",
+          "entity": "Media",
+          "field": "type",
+          "transformation": "constant:AUDIO"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "media_type",
+      "match": {
+        "semantic_concept": "media.type"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "type",
+          "transformation": "normalize_media_type"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "media_duration",
+      "match": {
+        "semantic_concept": "media.duration_seconds"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "duration",
+          "transformation": "parse_duration_seconds"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "relation_reply_target",
+      "match": {
+        "semantic_concept": "relation.reply.target_id"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:REPLY_TO"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_platform",
+          "transformation": "copy_source_platform"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "relation_reply_author_id",
+      "match": {
+        "semantic_concept": "relation.reply.author_id"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_author_external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:REPLY_TO"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "relation_reply_author_username",
+      "match": {
+        "semantic_concept": "relation.reply.author_username"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_author_username",
+          "transformation": "normalize_username"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:REPLY_TO"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "relation_quote_target",
+      "match": {
+        "semantic_concept": "relation.quote.target_id"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:QUOTE_OF"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_platform",
+          "transformation": "copy_source_platform"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "relation_repost_target",
+      "match": {
+        "semantic_concept": "relation.repost.target_id"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:REPOST_OF"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_platform",
+          "transformation": "copy_source_platform"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "id": "relation_forward_target_author",
+      "match": {
+        "semantic_concept": "relation.forward.origin_author_id"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_author_external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:FORWARD_OF"
+        }
+      ],
+      "priority": 50
+    },
+    {
+      "decision": "discarded",
+      "id": "discard_author_protected",
+      "match": {
+        "semantic_concept": "author.protected"
+      },
+      "priority": 10
+    },
+    {
+      "decision": "discarded",
+      "id": "discard_media_count",
+      "match": {
+        "semantic_concept": "media.count"
+      },
+      "priority": 10
+    },
+    {
+      "decision": "discarded",
+      "id": "discard_unmodeled_comment_fields",
+      "match": {
+        "semantic_concept": [
+          "comment.replies",
+          "comment.reply"
+        ]
+      },
+      "priority": 10
+    },
+    {
+      "decision": "discarded",
+      "id": "discard_annotation",
+      "match": {
+        "semantic_concept_regex": "^annotation\\."
+      },
+      "priority": 0
+    },
+    {
+      "decision": "discarded",
+      "id": "discard_commercial",
+      "match": {
+        "semantic_concept_regex": "^commercial\\."
+      },
+      "priority": 0
+    },
+    {
+      "decision": "discarded",
+      "id": "discard_geo",
+      "match": {
+        "semantic_concept_regex": "^geo\\."
+      },
+      "priority": 0
+    },
+    {
+      "decision": "discarded",
+      "id": "discard_platform_specific",
+      "match": {
+        "semantic_concept_regex": "^platform\\."
+      },
+      "priority": 0
+    },
+    {
+      "decision": "discarded",
+      "id": "discard_provenance",
+      "match": {
+        "semantic_concept_regex": "^provenance\\."
+      },
+      "priority": 0
+    },
+    {
+      "decision": "discarded",
+      "id": "discard_unmapped_container",
+      "match": {
+        "semantic_concept_regex": "^container\\."
+      },
+      "priority": -10
+    },
+    {
+      "id": "tiktok_comment_url_target",
+      "match": {
+        "platform": "TIKTOK",
+        "semantic_concept": "comment.url"
+      },
+      "outputs": [
+        {
+          "decision": "mapped",
+          "entity": "Content",
+          "field": "url",
+          "transformation": "normalize_url"
+        },
+        {
+          "counts_for_coverage": true,
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_external_id",
+          "transformation": "regex_extract:/video/(\\d+)"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "relation_type",
+          "transformation": "constant:COMMENT_ON"
+        },
+        {
+          "decision": "derived",
+          "entity": "Relation",
+          "field": "target_platform",
+          "transformation": "constant:TIKTOK"
+        }
+      ],
+      "priority": 100
+    },
+    {
+      "id": "facebook_group_author_fields_without_identity",
+      "priority": 200,
+      "match": {
+        "platform": "FACEBOOK",
+        "schema_id": [
+          "schema_50ce0716d700",
+          "schema_7ae844c1d966"
+        ],
+        "semantic_concept": [
+          "author.followers_count_at_posting",
+          "author.likes_count_at_posting",
+          "author.username"
+        ]
+      },
+      "decision": "discarded"
+    },
+    {
+      "id": "twitter_favorite_count_as_likes",
+      "priority": 80,
+      "match": {
+        "platform": "TWITTER",
+        "semantic_concept": "engagement.favorite_count"
+      },
+      "outputs": [
+        {
+          "entity": "Engagement",
+          "field": "likes_count",
+          "transformation": "parse_non_negative_integer"
+        }
+      ]
+    },
+    {
+      "id": "relation_repost_author_username",
+      "priority": 70,
+      "match": {
+        "semantic_concept": "relation.repost.author"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_author_username",
+          "transformation": "normalize_username"
+        },
+        {
+          "entity": "Relation",
+          "field": "relation_type",
+          "decision": "derived",
+          "transformation": "constant:REPOST_OF"
+        },
+        {
+          "entity": "Relation",
+          "field": "target_platform",
+          "decision": "derived",
+          "transformation": "copy_source_platform"
+        }
+      ]
+    },
+    {
+      "id": "relation_repost_author_external_id",
+      "priority": 70,
+      "match": {
+        "semantic_concept": "relation.repost.author_id"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_author_external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "entity": "Relation",
+          "field": "relation_type",
+          "decision": "derived",
+          "transformation": "constant:REPOST_OF"
+        },
+        {
+          "entity": "Relation",
+          "field": "target_platform",
+          "decision": "derived",
+          "transformation": "copy_source_platform"
+        }
+      ]
+    },
+    {
+      "id": "relation_quote_author_username",
+      "priority": 70,
+      "match": {
+        "semantic_concept": "relation.quote.author"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_author_username",
+          "transformation": "normalize_username"
+        },
+        {
+          "entity": "Relation",
+          "field": "relation_type",
+          "decision": "derived",
+          "transformation": "constant:QUOTE_OF"
+        },
+        {
+          "entity": "Relation",
+          "field": "target_platform",
+          "decision": "derived",
+          "transformation": "copy_source_platform"
+        }
+      ]
+    },
+    {
+      "id": "relation_quote_author_external_id",
+      "priority": 70,
+      "match": {
+        "semantic_concept": "relation.quote.author_id"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_author_external_id",
+          "transformation": "preserve_identifier_as_string"
+        },
+        {
+          "entity": "Relation",
+          "field": "relation_type",
+          "decision": "derived",
+          "transformation": "constant:QUOTE_OF"
+        },
+        {
+          "entity": "Relation",
+          "field": "target_platform",
+          "decision": "derived",
+          "transformation": "copy_source_platform"
+        }
+      ]
+    },
+    {
+      "id": "relation_comment_target_author_username",
+      "priority": 70,
+      "match": {
+        "semantic_concept": "relation.comment.target_author_username"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "target_author_username",
+          "transformation": "normalize_username"
+        },
+        {
+          "entity": "Relation",
+          "field": "relation_type",
+          "decision": "derived",
+          "transformation": "constant:COMMENT_ON"
+        },
+        {
+          "entity": "Relation",
+          "field": "target_platform",
+          "decision": "derived",
+          "transformation": "copy_source_platform"
+        }
+      ]
+    },
+    {
+      "id": "relation_repost_flag",
+      "priority": 70,
+      "match": {
+        "semantic_concept": "relation.repost.is_repost"
+      },
+      "outputs": [
+        {
+          "entity": "Relation",
+          "field": "relation_type",
+          "decision": "derived",
+          "transformation": "constant_if_true:REPOST_OF"
+        },
+        {
+          "entity": "Relation",
+          "field": "target_platform",
+          "decision": "derived",
+          "transformation": "copy_source_platform"
+        }
+      ]
+    },
+    {
+      "id": "media_attachments",
+      "priority": 70,
+      "match": {
+        "semantic_concept": "media.attachments"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "url",
+          "decision": "derived",
+          "transformation": "parse_attachment_objects_and_explode_urls"
+        },
+        {
+          "entity": "Media",
+          "field": "type",
+          "decision": "derived",
+          "transformation": "constant:OTHER"
+        }
+      ]
+    },
+    {
+      "id": "media_images_collection",
+      "priority": 70,
+      "match": {
+        "semantic_concept": "media.images"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "url",
+          "decision": "derived",
+          "transformation": "parse_image_array_and_explode_urls"
+        },
+        {
+          "entity": "Media",
+          "field": "type",
+          "decision": "derived",
+          "transformation": "constant:IMAGE"
+        }
+      ]
+    },
+    {
+      "id": "media_videos_collection",
+      "priority": 70,
+      "match": {
+        "semantic_concept": "media.videos"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "url",
+          "decision": "derived",
+          "transformation": "parse_video_array_and_explode_urls"
+        },
+        {
+          "entity": "Media",
+          "field": "type",
+          "decision": "derived",
+          "transformation": "constant:VIDEO"
+        }
+      ]
+    },
+    {
+      "id": "media_audio_metadata",
+      "priority": 70,
+      "match": {
+        "semantic_concept": "media.audio_metadata"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "type",
+          "decision": "derived",
+          "transformation": "constant:AUDIO"
+        }
+      ]
+    },
+    {
+      "id": "media_dimension_width",
+      "priority": 90,
+      "match": {
+        "semantic_concept": "media.dimensions",
+        "source_field_regex": "(?:^|\\.)width$"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "width",
+          "decision": "derived",
+          "transformation": "parse_non_negative_integer"
+        }
+      ]
+    },
+    {
+      "id": "media_dimension_height",
+      "priority": 90,
+      "match": {
+        "semantic_concept": "media.dimensions",
+        "source_field_regex": "(?:^|\\.)height$"
+      },
+      "outputs": [
+        {
+          "entity": "Media",
+          "field": "height",
+          "decision": "derived",
+          "transformation": "parse_non_negative_integer"
+        }
+      ]
+    },
+    {
+      "id": "discard_known_outside_model_v1",
+      "priority": 5,
+      "match": {
+        "semantic_concept": [
+          "author.created_at",
+          "author.language",
+          "author.likes_count_at_posting",
+          "author.likes_given_count",
+          "author.listed_count",
+          "author.location",
+          "author.posts_count",
+          "author.privacy",
+          "author.profile_url",
+          "author.timezone",
+          "author.total_likes_received",
+          "author.video_count",
+          "comment.author.profile_url",
+          "comment.embedded_preview",
+          "content.external_link_url",
+          "content.link_attachment_metadata",
+          "content.modified_at",
+          "content.published_date_component",
+          "content.published_time_component",
+          "content.source_client",
+          "content.tags",
+          "content.terms",
+          "content.type",
+          "content.urls",
+          "engagement.favorite_count",
+          "engagement.metrics_refreshed_at",
+          "engagement.reaction_breakdown",
+          "engagement.total_interactions",
+          "media.alt_text",
+          "media.attachment.description",
+          "media.audio_id",
+          "media.audio_title",
+          "media.description",
+          "media.effects",
+          "media.image_count",
+          "media.mime_type",
+          "media.thumbnail_metadata",
+          "media.title",
+          "media.video_category_id",
+          "media.video_definition",
+          "provenance.collected_at",
+          "relation.actor_reference_id",
+          "relation.coauthor",
+          "relation.forward.origin_container_id",
+          "relation.forward.published_at",
+          "relation.mention.author",
+          "relation.mention.author_id",
+          "relation.quote.source_client",
+          "relation.quote.text",
+          "relation.quote.timestamp",
+          "relation.repost.source_client",
+          "relation.repost.text",
+          "relation.repost.timestamp",
+          "relation.via_bot_id"
+        ]
+      },
+      "decision": "discarded"
+    },
+    {
+      "id": "content_datetime_brazil_abbreviations",
+      "priority": 200,
+      "match": {
+        "schema_id": [
+          "schema_4a8f35221d23",
+          "schema_50ce0716d700",
+          "schema_5aa3395301d2",
+          "schema_657eeb387571",
+          "schema_7ae844c1d966",
+          "schema_7bfe2f1d1fc9",
+          "schema_a6c77d767fe3"
+        ],
+        "semantic_concept": [
+          "content.published_at",
+          "comment.published_at"
+        ]
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "published_at",
+          "transformation": "parse_datetime_brazil_abbreviation"
+        }
+      ]
+    },
+    {
+      "id": "content_datetime_sao_paulo",
+      "priority": 210,
+      "match": {
+        "schema_id": [
+          "schema_7e1c6bacee32",
+          "schema_ea3cff92232d",
+          "schema_e77115bedeba",
+          "schema_fd8794f4ca65"
+        ],
+        "semantic_concept": [
+          "content.published_at",
+          "comment.published_at"
+        ]
+      },
+      "outputs": [
+        {
+          "entity": "Content",
+          "field": "published_at",
+          "transformation": "parse_published_datetime_sao_paulo"
+        }
+      ]
+    }
+  ],
+  "system_generated_fields": [
+    "Content.internal_id"
+  ],
+  "harmonization": {
+    "default_collision_policy": "require_equal",
+    "collision_policies": {},
+    "media_generic_type": "OTHER"
+  },
+  "temporal_policies": {
+    "default": {
+      "candidate_source": "explicit_policy_or_single_mapping",
+      "candidate_precedence": [
+        "created_at",
+        "time"
+      ],
+      "naive_fallback": {
+        "timezone": "UTC",
+        "mode": "attach_without_clock_shift",
+        "lineage": "utc_convention",
+        "note": "Convenção operacional; não afirma o timezone histórico real."
+      }
+    },
+    "timezone_abbreviations": {
+      "BRT": "-03:00",
+      "BRST": "-02:00"
+    },
+    "schemas": {
+      "schema_4a8f35221d23": {
+        "candidates": [
+          {
+            "field": "post_created"
+          },
+          {
+            "combine": [
+              "post_created_date",
+              "post_created_time"
+            ]
+          }
+        ]
+      },
+      "schema_50ce0716d700": {
+        "candidates": [
+          {
+            "field": "post_created"
+          },
+          {
+            "combine": [
+              "post_created_date",
+              "post_created_time"
+            ]
+          }
+        ]
+      },
+      "schema_7ae844c1d966": {
+        "candidates": [
+          {
+            "field": "post_created"
+          },
+          {
+            "combine": [
+              "post_created_date",
+              "post_created_time"
+            ]
+          }
+        ]
+      },
+      "schema_7bfe2f1d1fc9": {
+        "candidates": [
+          {
+            "field": "post_created"
+          },
+          {
+            "combine": [
+              "post_created_date",
+              "post_created_time"
+            ]
+          }
+        ]
+      },
+      "schema_a6c77d767fe3": {
+        "candidates": [
+          {
+            "field": "post_created"
+          },
+          {
+            "combine": [
+              "post_created_date",
+              "post_created_time"
+            ]
+          }
+        ]
+      },
+      "schema_657eeb387571": {
+        "candidates": [
+          {
+            "field": "created"
+          }
+        ]
+      },
+      "schema_5aa3395301d2": {
+        "candidates": [
+          {
+            "field": "createdtime_utc"
+          },
+          {
+            "field": "createdtime"
+          }
+        ]
+      },
+      "schema_1bff64c13584": {
+        "candidates": [
+          {
+            "field": "post_published"
+          },
+          {
+            "field": "post_published_unix"
+          },
+          {
+            "field": "post_published_sql"
+          }
+        ]
+      },
+      "schema_2412867f9d82": {
+        "candidates": [
+          {
+            "field": "comment_date"
+          }
+        ]
+      },
+      "schema_4e5e9c9ff4d1": {
+        "candidates": [
+          {
+            "field": "date_posted"
+          }
+        ]
+      },
+      "schema_7c07e44918bb": {
+        "candidates": [
+          {
+            "field": "date_posted"
+          }
+        ]
+      },
+      "schema_60a3338def15": {
+        "candidates": [
+          {
+            "field": "date"
+          }
+        ]
+      },
+      "schema_89094213df55": {
+        "candidates": [
+          {
+            "field": "date"
+          }
+        ]
+      },
+      "schema_c3320b887dc6": {
+        "candidates": [
+          {
+            "field": "date"
+          }
+        ]
+      },
+      "schema_7e1c6bacee32": {
+        "candidates": [
+          {
+            "field": "date"
+          }
+        ],
+        "recover_naive_timezone": "America/Sao_Paulo",
+        "lineage": "provenance_recovered",
+        "evidence": "Data Lake histórico exportava brazilTimestamp antes de 12/11/2025."
+      },
+      "schema_ea3cff92232d": {
+        "candidates": [
+          {
+            "field": "date"
+          }
+        ],
+        "recover_naive_timezone": "America/Sao_Paulo",
+        "lineage": "provenance_recovered",
+        "evidence": "Data Lake histórico exportava brazilTimestamp antes de 12/11/2025."
+      },
+      "schema_e77115bedeba": {
+        "candidates": [
+          {
+            "field": "date"
+          }
+        ],
+        "recover_naive_timezone": "America/Sao_Paulo",
+        "lineage": "provenance_recovered",
+        "evidence": "Data Lake histórico exportava brazilTimestamp antes de 12/11/2025."
+      },
+      "schema_fd8794f4ca65": {
+        "candidates": [
+          {
+            "field": "publishedat"
+          }
+        ],
+        "recover_naive_timezone": "America/Sao_Paulo",
+        "lineage": "provenance_recovered",
+        "evidence": "Data Lake histórico exportava brazilTimestamp antes de 12/11/2025."
+      }
+    }
+  }
+}

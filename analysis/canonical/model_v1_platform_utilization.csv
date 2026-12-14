@@ -1,0 +1,7 @@
+platform,datasets_total,datasets_core_representable,datasets_fully_representable,datasets_with_core_gaps,datasets_with_any_gaps,core_utilization_percent,full_utilization_percent,physical_schema_fields,mapped_or_derived_schema_fields,field_mapping_percent,discarded_schema_fields,unmapped_schema_fields,unresolved_schema_fields
+FACEBOOK,109,109,109,0,0,100.0,100.0,312,130,41.67,182,0,0
+INSTAGRAM,57,57,57,0,0,100.0,100.0,284,165,58.1,119,0,0
+TELEGRAM,6,6,6,0,0,100.0,100.0,57,35,61.4,22,0,0
+TIKTOK,31,31,31,0,0,100.0,100.0,72,53,73.61,19,0,0
+TWITTER,37,37,37,0,0,100.0,100.0,401,204,50.87,197,0,0
+YOUTUBE,10,10,10,0,0,100.0,100.0,66,43,65.15,23,0,0

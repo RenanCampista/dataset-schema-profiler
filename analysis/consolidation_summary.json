@@ -1,0 +1,8 @@
+{
+  "source_records": 64656100,
+  "importable": 64078195,
+  "quarantined": 577905,
+  "contents_created": 29481750,
+  "existing_identities_or_conflicts": 34596440,
+  "persistence_failures": 5
+}

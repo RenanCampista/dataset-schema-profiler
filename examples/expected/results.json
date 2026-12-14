@@ -1,0 +1,233 @@
+[
+  {
+    "platform": "FACEBOOK",
+    "row": 1,
+    "status": "IMPORTABLE",
+    "reasons": [],
+    "issues": [],
+    "canonical": {
+      "content": {
+        "external_id": "91002",
+        "text": "Oficina de astronomia no sábado.",
+        "title": null,
+        "url": "https://www.facebook.com/pagina_demo/posts/91002",
+        "language": null,
+        "platform": "FACEBOOK",
+        "type": "POST",
+        "published_at": "2020-08-01T09:30:00-03:00"
+      },
+      "author": {
+        "display_name": "Museu Demo",
+        "external_id": "91001",
+        "username": "museu_demo",
+        "platform": "FACEBOOK"
+      },
+      "engagement": {
+        "likes_count": 15,
+        "views_count": 61
+      },
+      "media": [],
+      "relations": [],
+      "hashtags": [],
+      "container_candidate": null
+    }
+  },
+  {
+    "platform": "INSTAGRAM",
+    "row": 1,
+    "status": "IMPORTABLE",
+    "reasons": [],
+    "issues": [],
+    "canonical": {
+      "content": {
+        "external_id": "DemoStars01",
+        "text": "Uma noite de estrelas.",
+        "title": null,
+        "url": null,
+        "language": null,
+        "platform": "INSTAGRAM",
+        "type": "POST",
+        "published_at": "2020-08-01T12:30:00+00:00"
+      },
+      "author": {
+        "external_id": "93001",
+        "username": "estrelas_demo",
+        "platform": "INSTAGRAM"
+      },
+      "engagement": {
+        "likes_count": 10,
+        "views_count": 22
+      },
+      "media": [],
+      "relations": [],
+      "hashtags": [],
+      "container_candidate": null
+    }
+  },
+  {
+    "platform": "TELEGRAM",
+    "row": 1,
+    "status": "IMPORTABLE",
+    "reasons": [],
+    "issues": [],
+    "canonical": {
+      "content": {
+        "external_id": "11",
+        "text": "Inscrições abertas.",
+        "title": null,
+        "url": null,
+        "language": null,
+        "platform": "TELEGRAM",
+        "type": "POST",
+        "published_at": "2020-08-01T12:30:00+00:00"
+      },
+      "author": {
+        "external_id": "94002",
+        "platform": "TELEGRAM"
+      },
+      "engagement": {
+        "views_count": 4
+      },
+      "media": [],
+      "relations": [],
+      "hashtags": [],
+      "container_candidate": null
+    }
+  },
+  {
+    "platform": "TELEGRAM",
+    "row": 2,
+    "status": "QUARANTINED",
+    "reasons": [
+      "missing_origin"
+    ],
+    "issues": [],
+    "canonical": null
+  },
+  {
+    "platform": "TIKTOK",
+    "row": 1,
+    "status": "IMPORTABLE",
+    "reasons": [],
+    "issues": [],
+    "canonical": {
+      "content": {
+        "external_id": "95001",
+        "text": "Como observar a Lua?",
+        "title": null,
+        "url": null,
+        "language": null,
+        "platform": "TIKTOK",
+        "type": "POST",
+        "published_at": "2020-08-01T12:30:00+00:00"
+      },
+      "author": {
+        "username": "orbita_demo",
+        "platform": "TIKTOK"
+      },
+      "engagement": {
+        "likes_count": 17
+      },
+      "media": [
+        {
+          "type": "VIDEO",
+          "duration": 12
+        }
+      ],
+      "relations": [],
+      "hashtags": [],
+      "container_candidate": null
+    }
+  },
+  {
+    "platform": "TWITTER",
+    "row": 1,
+    "status": "IMPORTABLE",
+    "reasons": [],
+    "issues": [],
+    "canonical": {
+      "content": {
+        "external_id": "000123456789012345",
+        "text": "Hoje tem observação do céu.",
+        "title": null,
+        "url": null,
+        "language": "pt",
+        "platform": "TWITTER",
+        "type": "POST",
+        "published_at": "2020-08-01T12:30:00+00:00"
+      },
+      "author": {
+        "external_id": "92001",
+        "username": "ceu_demo",
+        "platform": "TWITTER"
+      },
+      "engagement": null,
+      "media": [],
+      "relations": [],
+      "hashtags": [],
+      "container_candidate": null
+    }
+  },
+  {
+    "platform": "TWITTER",
+    "row": 2,
+    "status": "IMPORTABLE",
+    "reasons": [],
+    "issues": [
+      "source_identifier_precision_lost"
+    ],
+    "canonical": {
+      "content": {
+        "external_id": null,
+        "text": "O telescópio está pronto.",
+        "title": null,
+        "url": null,
+        "language": null,
+        "platform": "TWITTER",
+        "type": "POST",
+        "published_at": "2020-08-01T12:30:00+00:00"
+      },
+      "author": {
+        "username": "ceu_demo",
+        "platform": "TWITTER"
+      },
+      "engagement": null,
+      "media": [],
+      "relations": [],
+      "hashtags": [],
+      "container_candidate": null
+    }
+  },
+  {
+    "platform": "YOUTUBE",
+    "row": 1,
+    "status": "IMPORTABLE",
+    "reasons": [],
+    "issues": [],
+    "canonical": {
+      "content": {
+        "external_id": "DemoVideo01",
+        "text": "Aprenda a localizar constelações.",
+        "title": "Mapa do céu",
+        "url": null,
+        "language": null,
+        "platform": "YOUTUBE",
+        "type": "POST",
+        "published_at": "2020-08-01T12:30:00+00:00"
+      },
+      "author": {
+        "display_name": "Canal Demo",
+        "external_id": "UCdemo00001",
+        "platform": "YOUTUBE"
+      },
+      "engagement": {
+        "likes_count": 9,
+        "views_count": 47
+      },
+      "media": [],
+      "relations": [],
+      "hashtags": [],
+      "container_candidate": null
+    }
+  }
+]

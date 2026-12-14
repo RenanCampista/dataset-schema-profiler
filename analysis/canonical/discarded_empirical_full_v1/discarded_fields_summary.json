@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "matrix_totals": {
+    "mapped": 594,
+    "derived": 330,
+    "discarded": 562
+  },
+  "scope_complete": true,
+  "physical_sources_examined": 274,
+  "logical_datasets_examined": 250,
+  "records_examined": 64656100,
+  "records_by_platform": {
+    "INSTAGRAM": 3529373,
+    "FACEBOOK": 15872936,
+    "TIKTOK": 136027,
+    "TELEGRAM": 4092253,
+    "TWITTER": 41005284,
+    "YOUTUBE": 20227
+  },
+  "field_occurrence_metrics": {
+    "records_eligible": 1728217102,
+    "present": 1727567042,
+    "nonnull": 1727563184,
+    "absent": 650060,
+    "null": 3858,
+    "empty_text": 843151327,
+    "empty_list": 882,
+    "empty_object": 0,
+    "filled": 884410975,
+    "empty": 843152209,
+    "fill_percentage": 51.17476120196385
+  },
+  "decision_status_counts": {
+    "FILLED_WITHOUT_IDENTIFIED_CORRESPONDENCE": 454,
+    "REPRESENTATION_HYPOTHESIS": 43,
+    "NO_FILLED_VALUES_OBSERVED": 65
+  },
+  "reviewed_decision_classification": {
+    "FILLED_WITHOUT_IDENTIFIED_CORRESPONDENCE": 454,
+    "REPRESENTATION_HYPOTHESIS": 43,
+    "LOCATED_WITHOUT_FILLED_VALUES": 64,
+    "FIELD_KEY_MISMATCH": 1
+  }
+}

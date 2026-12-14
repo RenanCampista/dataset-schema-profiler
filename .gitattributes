@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+analysis/canonical/model_v1_mapping.csv -text
+config/model_v1_analysis_rules.json -text

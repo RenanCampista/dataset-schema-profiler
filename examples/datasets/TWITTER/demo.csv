@@ -1,0 +1,3 @@
+created_at,from_user,from_user_id,geo_coordinates_0,geo_coordinates_1,geo_type,id,iso_language_code,profile_image_url,source,text,time,to_user_id
+2020-08-01T12:30:00Z,ceu_demo,92001,-10.00,,,000123456789012345,pt,,,Hoje tem observação do céu.,,
+2020-08-01T12:30:00Z,ceu_demo,,,,,1.234E+17,,,,O telescópio está pronto.,,

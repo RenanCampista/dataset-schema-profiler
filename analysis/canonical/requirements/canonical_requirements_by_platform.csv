@@ -1,0 +1,7 @@
+platform,rows,temporal_source_timezone_aware,temporal_provenance_recovered,temporal_utc_convention,temporal_unusable,origin_author_only,origin_container_only,origin_both,origin_none,temporal_unusable_and_origin_none
+FACEBOOK,15872936,15852697,17373,2865,1,720635,5345701,9782885,23715,
+INSTAGRAM,3529373,3429792,23409,76156,16,3529357,,,16,16
+TELEGRAM,4092253,40387,,4051866,,3514697,,,577556,
+TIKTOK,136027,,,136027,,136027,,,,
+TWITTER,41005284,41001219,,3733,332,41005284,,,,
+YOUTUBE,20227,17628,2599,,,20227,,,,

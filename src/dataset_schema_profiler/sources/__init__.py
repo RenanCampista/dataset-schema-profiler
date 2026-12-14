@@ -1,0 +1,1 @@
+"""Pacote reutilizável do profiler."""

@@ -1,0 +1,430 @@
+{
+  "sources": [
+    {
+      "schema_id": "schema_7bfe2f1d1fc9",
+      "source_id": "FACEBOOK/demo.csv",
+      "extension": ".csv",
+      "path": "FACEBOOK/demo.csv",
+      "logical_dataset_id": "dataset_69b25b0a1428",
+      "platform_hint": "FACEBOOK",
+      "normalized_headers": [
+        "angry",
+        "care",
+        "comments",
+        "description",
+        "facebook_id",
+        "final_link",
+        "followers_at_posting",
+        "haha",
+        "image_text",
+        "is_video_owner",
+        "likes",
+        "likes_at_posting",
+        "link",
+        "link_text",
+        "love",
+        "message",
+        "overperforming_score",
+        "page_admin_top_country",
+        "page_category",
+        "page_created",
+        "page_description",
+        "page_name",
+        "post_created",
+        "post_created_date",
+        "post_created_time",
+        "post_views",
+        "sad",
+        "shares",
+        "sponsor_category",
+        "sponsor_id",
+        "sponsor_name",
+        "total_interactions",
+        "total_interactions_weighted_likes_1x_shares_1x_comments_1x_love_1x_wow_1x_haha_1x_sad_1x_angry_1x_care_1x",
+        "total_views",
+        "total_views_for_all_crossposts",
+        "type",
+        "url",
+        "user_name",
+        "video_length",
+        "video_share_status",
+        "wow"
+      ],
+      "raw_headers": [
+        "angry",
+        "care",
+        "comments",
+        "description",
+        "facebook_id",
+        "final_link",
+        "followers_at_posting",
+        "haha",
+        "image_text",
+        "is_video_owner",
+        "likes",
+        "likes_at_posting",
+        "link",
+        "link_text",
+        "love",
+        "message",
+        "overperforming_score",
+        "page_admin_top_country",
+        "page_category",
+        "page_created",
+        "page_description",
+        "page_name",
+        "post_created",
+        "post_created_date",
+        "post_created_time",
+        "post_views",
+        "sad",
+        "shares",
+        "sponsor_category",
+        "sponsor_id",
+        "sponsor_name",
+        "total_interactions",
+        "total_interactions_weighted_likes_1x_shares_1x_comments_1x_love_1x_wow_1x_haha_1x_sad_1x_angry_1x_care_1x",
+        "total_views",
+        "total_views_for_all_crossposts",
+        "type",
+        "url",
+        "user_name",
+        "video_length",
+        "video_share_status",
+        "wow"
+      ],
+      "encoding": "utf-8-sig",
+      "header_row": 0,
+      "delimiter": ",",
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    },
+    {
+      "schema_id": "schema_2f1e07d02308",
+      "source_id": "INSTAGRAM/demo.csv",
+      "extension": ".csv",
+      "path": "INSTAGRAM/demo.csv",
+      "logical_dataset_id": "dataset_8fef16678d2c",
+      "platform_hint": "INSTAGRAM",
+      "normalized_headers": [
+        "caption",
+        "comments",
+        "date_created",
+        "id",
+        "likes",
+        "media_type",
+        "profile_id",
+        "shortcode",
+        "url",
+        "username",
+        "video_view_count",
+        "view_source"
+      ],
+      "raw_headers": [
+        "caption",
+        "comments",
+        "date_created",
+        "id",
+        "likes",
+        "media_type",
+        "profile_id",
+        "shortcode",
+        "url",
+        "username",
+        "video_view_count",
+        "view_source"
+      ],
+      "encoding": "utf-8-sig",
+      "header_row": 0,
+      "delimiter": ",",
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    },
+    {
+      "schema_id": "schema_c3320b887dc6",
+      "source_id": "TELEGRAM/demo.csv",
+      "extension": ".csv",
+      "path": "TELEGRAM/demo.csv",
+      "logical_dataset_id": "dataset_196534b6e5bd",
+      "platform_hint": "TELEGRAM",
+      "normalized_headers": [
+        "channel_id",
+        "date",
+        "edit_date",
+        "forwards",
+        "from_id",
+        "fwd_from_chat_id",
+        "fwd_from_user_id",
+        "id",
+        "media_description",
+        "media_duration",
+        "media_title",
+        "media_type",
+        "media_url",
+        "message",
+        "original_date",
+        "replies",
+        "views"
+      ],
+      "raw_headers": [
+        "channel_id",
+        "date",
+        "edit_date",
+        "forwards",
+        "from_id",
+        "fwd_from_chat_id",
+        "fwd_from_user_id",
+        "id",
+        "media_description",
+        "media_duration",
+        "media_title",
+        "media_type",
+        "media_url",
+        "message",
+        "original_date",
+        "replies",
+        "views"
+      ],
+      "encoding": "utf-8-sig",
+      "header_row": 0,
+      "delimiter": ",",
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    },
+    {
+      "schema_id": "schema_1fa0a7f4fa9f",
+      "source_id": "TIKTOK/demo.csv",
+      "extension": ".csv",
+      "path": "TIKTOK/demo.csv",
+      "logical_dataset_id": "dataset_3364a3250f65",
+      "platform_hint": "TIKTOK",
+      "normalized_headers": [
+        "comment_count",
+        "create_time",
+        "effect_info_list",
+        "hashtag_names",
+        "id",
+        "is_stem_verified",
+        "like_count",
+        "match_term",
+        "music_id",
+        "region_code",
+        "share_count",
+        "text",
+        "url",
+        "username",
+        "video_duration",
+        "video_label",
+        "video_mention_list",
+        "view_count",
+        "voice_to_text"
+      ],
+      "raw_headers": [
+        "comment_count",
+        "create_time",
+        "effect_info_list",
+        "hashtag_names",
+        "id",
+        "is_stem_verified",
+        "like_count",
+        "match_term",
+        "music_id",
+        "region_code",
+        "share_count",
+        "text",
+        "url",
+        "username",
+        "video_duration",
+        "video_label",
+        "video_mention_list",
+        "view_count",
+        "voice_to_text"
+      ],
+      "encoding": "utf-8-sig",
+      "header_row": 0,
+      "delimiter": ",",
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    },
+    {
+      "schema_id": "schema_05d58e3e1e51",
+      "source_id": "TWITTER/demo.csv",
+      "extension": ".csv",
+      "path": "TWITTER/demo.csv",
+      "logical_dataset_id": "dataset_3cfd75368d08",
+      "platform_hint": "TWITTER",
+      "normalized_headers": [
+        "created_at",
+        "from_user",
+        "from_user_id",
+        "geo_coordinates_0",
+        "geo_coordinates_1",
+        "geo_type",
+        "id",
+        "iso_language_code",
+        "profile_image_url",
+        "source",
+        "text",
+        "time",
+        "to_user_id"
+      ],
+      "raw_headers": [
+        "created_at",
+        "from_user",
+        "from_user_id",
+        "geo_coordinates_0",
+        "geo_coordinates_1",
+        "geo_type",
+        "id",
+        "iso_language_code",
+        "profile_image_url",
+        "source",
+        "text",
+        "time",
+        "to_user_id"
+      ],
+      "encoding": "utf-8-sig",
+      "header_row": 0,
+      "delimiter": ",",
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    },
+    {
+      "schema_id": "schema_a4fb17107ac8",
+      "source_id": "YOUTUBE/demo.csv",
+      "extension": ".csv",
+      "path": "YOUTUBE/demo.csv",
+      "logical_dataset_id": "dataset_67b78905cbe9",
+      "platform_hint": "YOUTUBE",
+      "normalized_headers": [
+        "channel_subscribers",
+        "channelid",
+        "channeltitle",
+        "commentcount",
+        "countlike",
+        "crítica",
+        "description",
+        "duration",
+        "id",
+        "livebroadcastcontent",
+        "location",
+        "publishedat",
+        "tags",
+        "text",
+        "title",
+        "type",
+        "viewcount"
+      ],
+      "raw_headers": [
+        "channel_subscribers",
+        "channelid",
+        "channeltitle",
+        "commentcount",
+        "countlike",
+        "crítica",
+        "description",
+        "duration",
+        "id",
+        "livebroadcastcontent",
+        "location",
+        "publishedat",
+        "tags",
+        "text",
+        "title",
+        "type",
+        "viewcount"
+      ],
+      "encoding": "utf-8-sig",
+      "header_row": 0,
+      "delimiter": ",",
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    }
+  ],
+  "logical_datasets": [
+    {
+      "name": "FACEBOOK/demo.csv",
+      "dataset_id": "dataset_69b25b0a1428",
+      "platform": "FACEBOOK",
+      "schema_ids": [
+        "schema_7bfe2f1d1fc9"
+      ],
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    },
+    {
+      "name": "INSTAGRAM/demo.csv",
+      "dataset_id": "dataset_8fef16678d2c",
+      "platform": "INSTAGRAM",
+      "schema_ids": [
+        "schema_2f1e07d02308"
+      ],
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    },
+    {
+      "name": "TELEGRAM/demo.csv",
+      "dataset_id": "dataset_196534b6e5bd",
+      "platform": "TELEGRAM",
+      "schema_ids": [
+        "schema_c3320b887dc6"
+      ],
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    },
+    {
+      "name": "TIKTOK/demo.csv",
+      "dataset_id": "dataset_3364a3250f65",
+      "platform": "TIKTOK",
+      "schema_ids": [
+        "schema_1fa0a7f4fa9f"
+      ],
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    },
+    {
+      "name": "TWITTER/demo.csv",
+      "dataset_id": "dataset_3cfd75368d08",
+      "platform": "TWITTER",
+      "schema_ids": [
+        "schema_05d58e3e1e51"
+      ],
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    },
+    {
+      "name": "YOUTUBE/demo.csv",
+      "dataset_id": "dataset_67b78905cbe9",
+      "platform": "YOUTUBE",
+      "schema_ids": [
+        "schema_a4fb17107ac8"
+      ],
+      "content_kind": "post",
+      "content_kinds": [
+        "post"
+      ]
+    }
+  ]
+}

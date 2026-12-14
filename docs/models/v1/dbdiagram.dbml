@@ -1,0 +1,141 @@
+Enum platform {
+  TWITTER
+  INSTAGRAM
+  YOUTUBE
+  FACEBOOK
+  TELEGRAM
+  TIKTOK
+}
+
+Enum content_type {
+  POST
+  COMMENT
+}
+
+Enum media_type {
+  IMAGE
+  VIDEO
+  AUDIO
+  OTHER
+}
+
+Enum relation_type {
+  COMMENT_ON
+  REPLY_TO
+  QUOTE_OF
+  REPOST_OF
+  FORWARD_OF
+}
+
+Enum container_type {
+  GROUP
+}
+
+Table author {
+  internal_id bigint [pk, increment]
+  platform platform [not null]
+  external_id varchar
+  username varchar
+  display_name varchar
+  followers_count bigint
+  following_count bigint
+  profile_image_url text
+  profile_bio text
+  is_verified boolean
+
+  Note: 'Cada registro representa os dados do autor associados a uma ocorrência de conteúdo. Pelo menos external_id ou username deve estar preenchido.'
+}
+
+Table content {
+  internal_id bigint [pk, increment]
+  external_id varchar
+  platform platform [not null]
+  type content_type [not null]
+  text text
+  title text
+  published_at timestamptz [not null]
+  url text
+  language varchar
+  author_id bigint [ref: > author.internal_id]
+  container_id bigint [ref: > container.internal_id]
+
+  indexes {
+    (platform, external_id) [unique]
+    author_id
+    container_id
+    published_at
+  }
+
+  Note: 'external_id armazena o identificador fornecido pela plataforma ou derivável de forma confiável da fonte, podendo ser nulo quando essa informação não estiver disponível. Todo Content deve possuir author_id ou container_id.'
+}
+
+Table container {
+  internal_id bigint [pk, increment]
+  platform platform [not null]
+  external_id varchar
+  name varchar
+  type container_type [not null]
+
+  indexes {
+    (platform, external_id) [unique]
+  }
+}
+
+Table hashtag {
+  internal_id bigint [pk, increment]
+  value varchar [not null, unique]
+}
+
+Table content_hashtag {
+  content_id bigint [not null, ref: > content.internal_id]
+  hashtag_id bigint [not null, ref: > hashtag.internal_id]
+
+  indexes {
+    (content_id, hashtag_id) [pk]
+    hashtag_id
+  }
+}
+
+Table engagement {
+  content_id bigint [pk, ref: > content.internal_id]
+  likes_count bigint
+  comments_count bigint
+  replies_count bigint
+  shares_count bigint
+  reposts_count bigint
+  views_count bigint
+}
+
+Table media {
+  internal_id bigint [pk, increment]
+  content_id bigint [not null, ref: > content.internal_id]
+  type media_type [not null]
+  url text
+  duration decimal
+  width int
+  height int
+
+  indexes {
+    content_id
+  }
+}
+
+Table relation {
+  internal_id bigint [pk, increment]
+  source_content_id bigint [not null, ref: > content.internal_id]
+  target_content_id bigint [ref: > content.internal_id]
+  target_external_id varchar
+  target_url text
+  target_author_external_id varchar
+  target_author_username varchar
+  target_platform platform
+  relation_type relation_type [not null]
+
+  indexes {
+    source_content_id
+    target_content_id
+    (target_platform, target_external_id)
+  }
+
+  Note: 'target_content_id é usado quando o conteúdo relacionado está armazenado internamente. target_external_id e target_url permitem preservar a relação quando o conteúdo alvo não estiver armazenado ou quando seu identificador externo não puder ser recuperado.'
+}

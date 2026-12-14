@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the author and the software version you used. Ao utilizar este software, cite o autor e a versão consultada."
+type: software
+title: "Dataset Schema Profiler — Profiling and Harmonizing Historical Social Media Data"
+authors:
+  - family-names: Campista
+    given-names: Renan
+version: "0.1.0"
+license: MIT

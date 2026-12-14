@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "sources_processed": 274,
+  "sources_missing": [],
+  "totals": {
+    "rows": 64656100,
+    "temporal_source_timezone_aware": 60341723,
+    "origin_both": 9782885,
+    "origin_container_only": 5345701,
+    "origin_author_only": 48926227,
+    "origin_none": 601287,
+    "temporal_provenance_recovered": 43381,
+    "temporal_utc_convention": 4270647,
+    "temporal_unusable": 349,
+    "temporal_unusable_and_origin_none": 16
+  },
+  "definitions": {
+    "source_timezone_aware": "timestamp selecionado já trazia offset, zona explícita ou semântica Unix epoch",
+    "provenance_recovered": "timezone anexado sem deslocar o relógio por regra de proveniência direta",
+    "utc_convention": "UTC anexado sem deslocar o relógio; convenção operacional, não verdade histórica",
+    "unusable": "nenhum candidato semântico válido pôde ser materializado",
+    "origin_none": "nem Author com identidade mínima nem Container válido pôde ser materializado"
+  }
+}

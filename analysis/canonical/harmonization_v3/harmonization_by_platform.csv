@@ -1,0 +1,7 @@
+platform,total_read,importable,quarantined,error,author_materialized,container_materialized,group_materialized,content_external_id_present,records_with_media,media_items,reason_missing_published_at,reason_missing_origin,reason_invalid_required_value,reason_unresolved_collision,reason_invalid_aggregate,reason_other
+FACEBOOK,15872936,15872935,1,,10949461,4942478,4942478,15855011,1668031,1712304,1,,1,,,
+INSTAGRAM,3529373,3529357,16,,3529357,0,0,3472884,3426365,4119858,16,16,,,,
+TELEGRAM,4092253,3514697,577556,,3514697,0,0,3514697,646252,646252,,577556,,,,
+TIKTOK,136027,136027,,,136027,0,0,133055,133055,133055,,,,,,
+TWITTER,41005284,41004952,332,,41004952,0,0,41004952,2213775,2223869,332,,,,,
+YOUTUBE,20227,20227,,,20227,0,0,20227,20224,20224,,,,,,
